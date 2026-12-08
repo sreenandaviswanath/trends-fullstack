@@ -14,15 +14,24 @@ app.use(cors({ origin: "http://localhost:5173", credentials: true }));
 app.use(express.json());
 app.use(express.urlencoded({extended:true}));
 app.use((req, res, next) => {
-  // console.log("REQUEST RECEIVED:", req.method, req.originalUrl);
+  
   next();
 });
 
 const productRoutes = require("./routes/productRoutes");
-app.use("/api/v1/products",productRoutes);
+
 
 const userRoutes = require("./routes/userRoute");
+
 app.use("/api/v1/users",userRoutes);
+app.use("/api/v1/products",productRoutes);
+
+app.get("/api/V1/health",(req,res)=>{
+  res.status(200).json({
+    success:true,
+    message:"Server is running"
+  });
+});
 
 app.use((err,req,res,next)=>{
 res.status(500).json({
