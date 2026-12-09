@@ -6,7 +6,7 @@ import {
   ArrowReturnLeft,
 } from "react-bootstrap-icons";
 
-const APP_NAME = "Your App Name";
+const APP_NAME = "Trends";
 
 const features = [
   {
