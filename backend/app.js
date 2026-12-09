@@ -1,26 +1,36 @@
 const express = require("express");
 const app = express();
-app.use((req, res, next) => {
-  
-   console.log(req.method, req.originalUrl);
-   next();
-});
+
 const cookieParser = require("cookie-parser");
 const cors = require("cors");
+const databaseConnection = require("./config/databaseConnection");
+
 
 
 app.use(cookieParser());
+app.use(express.json());
+app.use(express.urlencoded({extended:true}));
+
 app.use(cors({
   origin: "https://trends-fullstack.netlify.app",
   credentials: true,
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"]
 }));
-app.use(express.json());
-app.use(express.urlencoded({extended:true}));
-app.use((req, res, next) => {
-  
-  next();
+
+
+app.use(async (req, res, next) => {
+  try {
+    await databaseConnection();
+    next();
+  } catch (error) {
+    console.error("Database unavailable:", error.message);
+
+    res.status(503).json({
+      success: false,
+      message: "Database connection unavailable",
+    });
+  }
 });
 
 const productRoutes = require("./routes/productRoutes");
