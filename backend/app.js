@@ -10,7 +10,12 @@ const cors = require("cors");
 
 
 app.use(cookieParser());
-app.use(cors({ origin: "https://trends-fullstack.netlify.app", credentials: true }));
+app.use(cors({
+  origin: "https://trends-fullstack.netlify.app",
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+}));
 app.use(express.json());
 app.use(express.urlencoded({extended:true}));
 app.use((req, res, next) => {
@@ -26,7 +31,7 @@ const userRoutes = require("./routes/userRoute");
 app.use("/api/v1/users",userRoutes);
 app.use("/api/v1/products",productRoutes);
 
-app.get("/api/V1/health",(req,res)=>{
+app.get("/api/v1/health",(req,res)=>{
   res.status(200).json({
     success:true,
     message:"Server is running"
